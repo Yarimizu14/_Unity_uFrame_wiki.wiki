@@ -11,7 +11,7 @@ The following pages should help you get familiar with the core concepts of uFram
 * uFrame 101 - [Core Concepts](https://github.com/InvertGames/uFrame/wiki/Core-Concepts)
 * uFrame 102 - [Setting Up Your Project](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Setting-Up-Your-Project)
 * uFrame 103 - [Scene Managers](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Scene-Managers)
-* uFrame 104 - [Subsystems](https://github.com/InvertGames/uFrame/wiki/Subsystems)
+* uFrame 104 - [Subsystems](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Subsystems)
 * uFrame 105 - [Elements](https://github.com/InvertGames/uFrame/wiki/Elements)
 * uFrame 106 - [Views](https://github.com/InvertGames/uFrame/wiki/Views)
 * uFrame 107 - [ViewModels](https://github.com/InvertGames/uFrame/wiki/ViewModels)

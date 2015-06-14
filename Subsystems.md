@@ -1,35 +1,35 @@
 [Watch on YouTube](https://www.youtube.com/watch?v=L9JIVFR-AFc)
 
 # Introduction
-When designing your game, it’s a good practice to separate different scripts into systems. You may AimingSystem, AISystem, MovementSystem, and so on. A system may encapsulate a lot of things, but exposes a simple interface for you and your game. The same applies for uFrame. It gives you an ability to separate different parts of your game in the diagram so you can focus on one task at a time. in uFrame 1.5 Subsystems can also serve to define Global Instances of Elements. This will be also covered in this tutorial, but now let’s start with something simple. This is my main diagram. Now it’s cluttered with tons of different Subsystems. This is because I don’t use awesome workflow features yet which come with uFrame 1.5.
+ゲームを作るときに、異なる種類のスクリプトをシステムとして分離することは良いプラクティスです。AimingSystem, AISystem, MovementSystemといった感じです。システムは、様々な処理をカプセル化しますが、簡単なインターフェースをゲームに公開します。uFrameでもこの仕組みが提供されており、ゲームの異なる部分をダイアグラムで分けることができます。uFrame1.5のSubsystemsではグローバルなElementのインスタンスも定義することができます。このチュートリアルでもそれについて説明しますが、まずは簡単なものから初めてみましょう。これは、ゲームのメインダイアグラムですが、uFrame1.5の機能を使っていないため散らかっている状態です。
 
 ![](http://i.imgur.com/Osi5AtW.png)
 
-Here I can right-click and select Add Subsystem. Alternatively I can use Ctrl-Alt-U shortcut. I’ll name this one BuildingSystem.
+右クリックから"Add Subsystem"を選択できます。ここでは、代わりにショートカットCtrl+Alt+Uを使います。作成したSubsystemの名前をBuildingSystemにします。
 
 ![](http://i.imgur.com/LB5Uiig.png)
 
-Inside of any Subsystem Elements are stored. I’m going to create BuildingManager. Also I’ll create a Map and a Building. For now I’m not interested much in the properties, I’m just going to make it look pretty.
+Subsystemの中はElementを追加することができます。BuildingManagerとMap, Buildingを作ってみます。ここでは適当にプロパティを作ってつなげてみしょう。
 
 ![](http://i.imgur.com/DFAYLL4.png)
 
-Back in the main diagram, I can now create any Scene Manager I want and link the Subsystem to this newly created Scene Manager. This will tell WhateverSceneManager to work with this BuildingSystem. It ensures bootstrapping all the necessary classes like Controllers and Registered ViewModels when the scene loads.
+メインダイアグラムにもどり、新しくSceneManagerを作りSubsystemをつなげてみましょう。ここではWhateverSceneManagerでBuildingSystemが動作するようにします。これで、シーンがロードされた時に、全ての必要なControllerやViewModelが生成されます。
 
 ![](http://i.imgur.com/fAzuPvo.png)
 
-The Scene Manager only allows one linked Subsystem at a time. But we’re probably going to have something else in our game rather than just Building. So what I can do here is I can create another Subsystem. I’ll call it BuildingGameSystem.
+SceneManagerは一つのSubsystemしかリンクを繋ぐことができません。しかし、Building以外の処理をもたせると思われるので、BuildingGameSystemという別のSubsystemを作ります。
 
 ![](http://i.imgur.com/dUT88Gv.png)
 
-Inside of it I can define any classes I want related to this particular game.
+BuildingGameSystemの中ではこのゲームロジックに関連するクラスを好きなように定義することができます。
 
 ![](http://i.imgur.com/GV4ffkB.png)
 
-And now instead of directly linking the BuildingSystem to WhateverSceneManager, I can link it to BuildingGameSystem to make it part of it. And now I can link BuildingGameSystem to WhateverSceneManager.
+BuildingSystemを直接WhatweverSceneManagerに繋ぐのではなく代わりにBuildingGameSystemに繋ぎ、BuildingSystemがBuildingGameSystemの一部にし、BuildingGameSystemをWhateverSceneManagerにつなぎます。
 
 ![](http://i.imgur.com/Pz970Yw.png)
 
-The cool thing about this approach is that unlike Scene Managers, Subsystems allow you to connect as many Subsystems as you want. So if I will ever need a ScoreSystem in my BuildingGame, I can just link it.
+ここで素晴らしいのは、SceneManagerとは違いSubsystemには複数のSubsystemを繋げることができるという事です。ScoreSystemがBuildingGameに必要であれば、このように繋げる事ができます。
 
 ![](http://i.imgur.com/nxmxpXZ.png)
 
@@ -56,36 +56,36 @@ Now in the MainDiagram, I can refer to this Subsystem by right-clicking on the d
 ![](http://i.imgur.com/ivVNHOn.png)
 
 # Registered Instances
-In uFrame 1.4 there were a lot of issues with having global ViewModel instances around different scenes and Subsystems. uFrame 1.5 allows you to do the following. In my BuildingSystem, I have this BuildingManager, and I want to have it as a shared Global Instance around my game. So I can expand this BuildingSystem, click this ‘+’ button, and pick out my BuildingManager.
+uFrame1.4では、異なるシーンをまたいでグローバルなViewModelを持つ時に問題がありました。uFrame1.5では以下のようにすることで可能になります。BuildingSystemにあるBuildingManagerをゲーム内のグローバルなインスタンスにします。BuildingSystemを展開し"+"ボタンを押し、BuildingManagerを選択します。
 
 ![](http://i.imgur.com/0S4uhYm.png)
 
-Now if I hit Save and Compile and let the code get generated, in my BGameRootController, I’ll have a reference to BuildingManager instance. And this applies to all the Controllers that are in a Subsystem which you've connected this BuildingSystem to.
+Save and Compileを実行するとBGameRootManagerはBuildingManagerへの参照を持つようになります。さらに、BuildingSystemとつながった全てのSubsystemのControllerでも同じように参照されるようになります。
 
 ![](http://i.imgur.com/TIYXU7v.png)
 
-Also if I define a View for my BuildingManager and hit Save and Compile, in my hierarchy I can create a new game object with BuildingManagerView, and here you have this little button “Use Registered BuildingManager Instance. Click that and this View will use a Global Registered Instance (ViewModel) of BuildingManager.
+さらに、BuildingManagerのViewを定義しSave and Compileを実行します。Hierarchyで空のゲームオブジェクトを作り、BuildingManagerViewをアタッチします。するとインスペクタから"Use Registered BuildingManager Instance"というボタンが確認できます。これをクリックすると、このViewはBuildingManagerのGlobal Registered Instance(ViewModel)になります。
 
 ![](http://i.imgur.com/IiGVYiW.png)
 
-A good note here is how this entire concept plays with inheritance. Sometimes it’s useful to have a base manager which can be abstract and define some simple interface, and then create other systems with some concrete implementations of this manager. Finally you can use different systems and different implementations of the same manager for different scene managers. A good example of this can be game rules. So let me remove this link for a second and create another Subsystem.
+ここでは、継承によりこの概念がどのように動くかを確認します。簡単なインターフェースを持ちabstractとして定義されているManagerの基底クラスがあると便利に使えます。他のSubsystemで実際の実装を記述するようにすれば、同じManagerでも異なるシーンの異なるSubsystemで違う実装を記述することができます。ゲームルールはこの良い例です。２番目のリンクを切って、別のSubsystemを作ってみましょう。
 
 ![](http://i.imgur.com/PMkf7rT.png)
 
-I’ll call it ModifiedBuildingSystem. I’ll connect the BuildingSystem to this one, and I’ll connect ModifiedBuildingSystem to the BuildingGameSystem.
+新しく作ったSubsystemをModifiedBuildingSystemとしましょう。BuildingSystemをModifiedBuildingSystemにつなぎ、ModifiedBuildingSystemをBuildingGameSystemにつなぎます。
 
 ![](http://i.imgur.com/ihRcCb5.png)
 
-Inside of ModifiedBuildingSystem I’ll create a new Element called ModifiedBuildingManager. I’ll make it inherit from BuildManager.
+ModifiedBuildingSystemの内部で、ModifiedBuildingManagerという新しいElementを作り、BuildManagerを継承するようにします。
 
 ![](http://i.imgur.com/chvALDF.png)
 
 ![](http://i.imgur.com/BVdScxX.png)
 
-Finally I’ll expand my ModifiedBuildingSystem and add ModifiedBuildingManager as a Registered Instance. But in this case I’ll change the registered name so that it matches the name of the registered instance in the BuildingSystem, and now ModifiedBuildingManager will override the simple BuildingManager.
+最後に、ModifiedBuildingSystemにModifiedBuildingManagerをRegistered Instanceとして追加します。ここでは、ModifiedBuildingManagerをBuildingSystemの登録名を一致するようにBuildingManagerに修正します。これでBuildingManagerをModifiedBuildingManagerでoverrideすることができます。
 
 ![](http://i.imgur.com/9pbZFwz.png)
 
-WhateverSceneManager will now receive this ModifiedBuildingManager implementation of BuildingManager. However, I can still connect my BuildingSystem to another Scene Manager, in which case StateMachineTutManager will receive a Registered Instance of the base BuildingManager implementation.
+WhateverSceneManagerは、ModifiedBuildingManagerで実装されたBuildingManagerを受け取ることができます。しかし、BuildingSystemを他のSceneManagerにつなげれば、BuildingManagerの基底クラス実装のRegistered Instanceで受け取ることができます。
 
 ![](http://i.imgur.com/G25rkwr.png)
