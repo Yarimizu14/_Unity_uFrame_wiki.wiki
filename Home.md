@@ -20,7 +20,7 @@ The following pages should help you get familiar with the core concepts of uFram
 * uFrame 110 - [Collections](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Collections)
 
 # Advanced Features
-* uFrame 201 - [Computed Properties](https://github.com/InvertGames/uFrame/wiki/Computed-Properties)
+* uFrame 201 - [Computed Properties](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Computed-Properties)
 * uFrame 202 - [Scene Properties](https://github.com/InvertGames/uFrame/wiki/Scene-Properties)
 * uFrame 203 - [Inheritance](https://github.com/InvertGames/uFrame/wiki/Inheritance)
 * uFrame 204 - [Reactive State Machines](https://github.com/InvertGames/uFrame/wiki/Reactive-State-Machines)

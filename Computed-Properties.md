@@ -2,19 +2,19 @@
 
 [Watch on Youtube](https://www.youtube.com/watch?v=09gPdNbidDs)
 
-These are defined/expressed  using standalone nodes, usually expressing dependency on regular properties by dragging output connectors on regular properties to the computer property. For example, you could have a FullName computed property that is based on a FirstName and LastName property defined on your element. 
+Computed Propertyは独立したプロパティを使って定義/表現されるプロパティです。通常のプロパティの出力をComputed Propertyにドラッグして繋げることで通常プロパティへの依存を表現できます。例えば、ElementプロパティのFirstNameとLastNameプロパティに依存するFullNameというComputed Propertyをもつことが可能です。
 
 ![](http://i.imgur.com/smUOT6q.png)
 
-After generating code, you can override methods on the ViewModel. These override methods follow the naming convention of ComputePropertyName(). Here for example, we're using "ComputeFullName"
+コードを生成すると、ViewModelのメソッドをoverrideすることが可能になります。overrideメソッドはCompute{PropertyName}という命名規則で作られます。この例ではComputeFullNameになります。
 
 ![](http://i.imgur.com/eocw4Pg.png)
 
-You can remove the base invocation and return your own method for computing the property. 
+基底クラスのメソッドの実行部分を削除し、自分でFullNameを返す処理を記述するメソッドを作ることができます。
 
 ![](http://i.imgur.com/i45BGku.png)
 
-The corresponding View can then be used to view the computer property in real time. Whenever a dependent property is updated, the computed property gets a notification and is recalculated using the new method defined in the ViewModel.
+対応するViewはリアルタイムにComputed Propertyを使うことができます。依存するプロパティが更新されるたびに、Computed Propertiesに通知されViewModelで定義されているメソッドを通して再計算されます。
 
 ![](http://i.imgur.com/NcgF9Lu.png)
 
@@ -22,19 +22,20 @@ The corresponding View can then be used to view the computer property in real ti
 
 **ADVANCED TECHNIQUE**
 
-uFrame allows computed properties to be made dependent on the child element property of an element. Here we have a link the the employee card. 
+uFrameでは子Elementのプロパティにも依存させることができます。ここでは、子ElementのEmployeeCardViewModelを使います。
 
 ![](http://i.imgur.com/Pd7UUwm.png)
 
-Drag the connector from the parent element's property that is going to reference the child element over to the computer property; this will add a "+" button. If you click it, the editor will allow you to choose from  all the properties of the card to use in your computed property. In this example the parent element has a property called "Card" that's connected to the child card element. We want to add the card's ID property.
+親エレメントの子エレメントへの参照になっているプロパティからコネクターをドラッグし、Computed Propertyにつなぎます。コネクターをつなげると"+"ボタンが追加されます。これをクリックするとCardエレメントからComputed Propertyが依存するプロパティを選択することができます。
+この例では、親エレメントのCardプロパティが子エレメントにつながっています。Computed PropertyのCardエレメントのIDプロパティを選択します。
 
 ![](http://i.imgur.com/1aZkbRj.png)
 
-You can then change your computation method to reference the properties of a child element. Here, we still have our full name, but whenever we get our card, we'll also add the ID here.
+子エレメントを使うようにComputed Propertyの計算メソッドを修正します。FullNameはどうように持ちますが、CardがあればCardのIDを追加します。
 
 ![](http://i.imgur.com/Mdo5oga.png)
 
-Make sure to then assign the reference ViewModel in the inspector. Here, we assign our card to the proper ViewModel reference.
+インスペクタ上でViewModelの参照の追加を忘れないでください。ここでCardのViewModelへの参照を追加します。
 
 ![](http://i.imgur.com/RlsBTTa.png)
 
@@ -52,8 +53,8 @@ You'll also always get a bind method on the ViewModel, where you can setup any e
 
 ![](http://i.imgur.com/XAWaZQg.png)
 
-Computed properties can be dependent on regular properties, scene properties, and other computed properties by dragging the output of one computed property to another.
+Computed Propertyは通常のプロパティ、シーンプロパティに依存することも可能ですが、Computed Propertyの出力を別のComputed Propertyにつなげることも可能です。
 
 ![](http://i.imgur.com/ZYgz8qV.png)
 
-Computed properties can also serve as triggers for state machines, which you can learn more about in the state machines tutorial.
+Computed PropertyはState Machineのトリガーにすることもできます。これについてはStateMachineのチュートリアルで説明します。
