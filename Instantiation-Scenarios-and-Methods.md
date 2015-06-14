@@ -2,7 +2,7 @@
 So when you are working with uFrame you have 2 main scenarios:
 
 ### Scene First
-This is when you have a prefab with the view component applied within the scene already. Generally in this case you would be wanting to tick the "Initialize View Model" box as this will tell uFrame that you are going to want the View to instantiate the ViewModel's property values. This can be done within the InitializeViewModel method within the view.
+この方法は、Viewがアタッチされたプレハブがシーン上に最初から配置されている時に使える方法です（？）。一般的に、この場合uFrameはViewでViewModelの値を生成します。ViewModelの初期化はViewのInitializeViewModelメソッドで実行されます。
 
 ```
     protected override void InitializeViewModel(ViewModel viewModel)
@@ -12,26 +12,27 @@ This is when you have a prefab with the view component applied within the scene 
     }
 ```
 
-Scene first is often not the favored way of doing things as it is not entirely data driven and it puts the view in charge of the view model which is a bit back to front. However it is often the simpler way of getting up and running when, as you do not need to worry about spawn points or other concerns, you can just drop your prefab in the scene and off you go.
+Scene Firstは、データ主導ではなくViewにViewModelの責任を持たせてしまうという混乱が生じるため殆どの場合良い方法ではありません。しかし、この方法はViewが生成される場所などを心配をする必要がなく、プレハブをシーンに配置するだけで始められるため、簡単な初期化方法です。
 
 ### Code First
-This is a slightly more complicated approach as you are creating the view model, and instantiating the view then putting it into the view. This is data driven and gives you more control over how the view model should be controlled.
+この方法は、最初にViewModelを作成し、Viewを初期化して配置するため少し複雑な方法です。この方法は、データ主導であり、ViewModelの管理がより簡単になります。
 
-Generally for this approach the SceneManager provides and entry point for adding things to the scene, you are free to add as much complexity as you wish here, i.e having custom objects in the scene which should house certain instances, or doing different view creations for different configurations of view models etc.
+通常、この方法ではSceneManagerがシーンへのオブジェクト追加処理のエントリーポイントを持ち、好きなように複雑な処理を追加することができます, i.e having custom objects in the scene which should house certain instances, or doing different view creations for different configurations of view models etc.
 
-The most common route is to add the setup logic within the SceneManager classes `OnLoaded` method, as this indicates the scene and all dependencies are bound and loaded, so you can then start adding things to the scene as needed. Most of the time you can just use the controller to create your viewmodel, such as `var viewModel = MyViewModelController.CreateMyViewModel()` then you can work out how to create your view.
+SceneManagerクラスの`OnLoaded`に初期化ロジックを書く方法がCodeFirstの通常の方法です。ここではSceneとシーンに依存するオブジェクトがロードされているため（？）、必要なだけシーンにオブジェクトを追加していくことができます。ほとんどの場合、`var viewModel = MyViewModelController.CreateMyViewModel()`という風にControllerを使ってViewModelを初期化します。次に、どのようにViewを生成するかを考えます。
 
 #### When using prefab views
-When using prefab views uFrame will try to locate a prefab for you, so assuming your viewmodel was called PlayerViewModel and you were to make the view via `InstantiateView(myViewModel)` uFrame would try to find a prefab called "Player" in the resources folder. You can enforce a type of view by doing the following:
+プレハブのViewを使う時、uFrameがプレハブを配置します。PlayerViewModelと呼ばれるViewModelがあるとすると、uFrameはResourcesフォルダ内から"Player"という名前のプレハブを見つけ（？）、`InstantiateView(myViewModel)`メソッドでViewを生成します。以下のようにすることで、プレハブを指定することもできます。
 
 ```
 var prefab = (GameObject) Resources.Load("SomeFolderWithinResources/SomeOtherFolderIfNeeded/PlayerViewPrefab");
 var specificView = InstantiateView(prefab, viewModel);
 ```
 
-This will then generally create a view with the viewmodel you have specified, you can easily change the prefabs here based upon viewmodel information, a common example would be if you were to have different enemy types. You could have an enum for the enemy type within your viewmodel and then when you go to instantiate the view you could pick a different prefab based upon the value of the enum i.e. SoldierPrefab, WraithPrefab, VillagerPrefab etc.
+ViewModelと一緒にViewを作ることで、ViewModelの情報から簡単にプレハブを変えることができます。ViewModelの情報から敵のタイプを変更する場合が良い例です。ViewModelに敵タイプのenumを持たせ、enumの値によってSoldierPrefab, WraithPrefab, VillagerPrefabなどの異なるプレハブでViewを作成することができます。
 
-Another thing to mention is that you can also instantiate multiple views for the same viewmodel here, so if you were to have an avatar view (the player model you move around) and also a player HUD view (the players health, stamina, magic etc) you could instantiate both views from the same view model here and just put them in the view as you wish. This is another reason why code first is preferred as it is easier to support more complex view concerns and multiple views for a single viewmodel, which is harder to do via scene first without having to do some more complex model resolving.
+また、１つのViewModelから複数のViewを作成することもできます。アバターView（プレイヤーが動かす3Dモデル）とHUBView（HP, スタミナ、魔力の表示）を表示させたい時でも、同じViewModelから両方のViewを生成し好きな場所に表示させることができます。複雑なViewを作成する場合や１つのViewModelから複数のViewを作成する場合への対応が簡単であることがCodeFirstが好まれる理由です（？）。
+このような処理をSceneFirstで行う場合は、より複雑なmodel resolvingをしない限り難しくなります（？）。
 
 #### When not using prefab views
-This is a lot simpler when you are not using prefabs as you can just call `InstantiateView` and it will just create a default instance of that view in the scene, then you can manually do whatever you want to the views game object, such as attaching child game objects or however you express your view concerns.
+InstantiateViewメソッドを呼び出し、シーンにデフォルトのViewオブジェクトを作成するだけなので、プレハブを使わない方法は非常に簡単です。オブジェクトを作成した後、子GameObjectの配置など、スクリプトから好きなようにGameObjectを変更することでどのようにでもViewを表現できます。

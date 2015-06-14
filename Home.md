@@ -16,7 +16,7 @@ The following pages should help you get familiar with the core concepts of uFram
 * uFrame 106 - [Views](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Views)
 * uFrame 107 - [ViewModels](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/ViewModels)
 * uFrame 108 - [Controllers](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Controllers)
-* uFrame 109 - [Instantiation Scenarios and Methods](https://github.com/InvertGames/uFrame/wiki/Instantiation-Scenarios-and-Methods)
+* uFrame 109 - [Instantiation Scenarios and Methods](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Instantiation-Scenarios-and-Methods)
 * uFrame 110 - [Collections](https://github.com/InvertGames/uFrame/wiki/Collections)
 
 # Advanced Features
