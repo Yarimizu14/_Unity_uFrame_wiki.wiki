@@ -2,7 +2,7 @@
 
 [Watch on Youtube](https://www.youtube.com/watch?v=shlvL6Fhq8o)
 
-Sometimes when designing your logic, you want to rely on values that come from a view, like position, rotation, or distance to something. Scene properties act almost like regular properties, except that its value is set in the view.
+ロジックを作るときに、position, rotation, 他のオブジェクトとの距離といったようにViewの値を使いたくなると思います。Scene Propertyは通常のプロパティと同じように動きますが、異なるのはViewで値がセットされるという事です。
 
 ![](http://i.imgur.com/CwP86Nb.png)
 
