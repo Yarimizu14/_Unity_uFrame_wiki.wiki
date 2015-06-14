@@ -1,17 +1,17 @@
 # Introduction
-Remember that [one of the core concepts](https://github.com/InvertGames/uFrame/wiki/Core-Concepts) in the uFrame MVVM design pattern is the separation of our object data and how that data gets represented in our games. An important piece to this idea is that because Views "live in the game" and ViewModels and Controllers "live in the data sphere", they don't really know or care about each other. Controllers do NOT know about Views and Views do NOT know about Controllers.
+データとゲーム上のデータ表示部分を分離することはuFrameのMVVMパターンの[コアコンセプト](https://github.com/InvertGames/uFrame/wiki/Core-Concepts)の一つです。この概念の重要な部分はViewはゲーム内に、ViewModelとControllerはデータ領域に存在するためお互いのことを知らないということです。
 
 ![](http://i.imgur.com/0MShghM.png)
 
 # Scene First Collections
-See [Instantiation Scenarios and Methods](https://github.com/InvertGames/uFrame/wiki/Instantiation-Scenarios-and-Methods)
+See [Instantiation Scenarios and Methods](https://ghe.ca-tools.org/yarimizu-kensei/_uFrame_wiki/wiki/Instantiation-Scenarios-and-Methods)
 
 # Creating Your ViewModel
-Keeping that in mind, the first thing we'd then normally want to take care of is creating and adding our ViewModel to our collection. The logic for this will usually go in our Controller. For example, let's say we have an EnemyManager with a collection of Enemies and a CreateEnemy() command.
+Collectionを扱う上で通常最初に考えるこことは、ViewModelを作成しCollectionに追加するということでしょう。この処理は通常、Controllerで行なわれます。例えば、EnemiesというCollectionとCreateEnemyというコマンドを持つEnemyManagerについて考えてみましょう。
 
 ![](http://i.imgur.com/oyYtP7A.png)
 
-We can call CreateEnemy() any time we want to add an enemy to the collection, and override the command in the EnemyManagerController:
+CollectionにEnemyを追加したい時にはCreateEnemyを呼びだすことにし、EnemyManagerContolllerのCreateEnemyコマンドをoverrideしましょう。:
 
     public override void CreateEnemy (EnemyManagerViewModel enemyManager)
     {
@@ -22,7 +22,7 @@ We can call CreateEnemy() any time we want to add an enemy to the collection, an
     }
 
 # Instantiating Your View
-We then later represent that change in our game by instantiating a game object with a View that points to the correct ViewModel. In your EnemyManagerView you can add a special binding called CreateEnemyView where you'll instantiate your EnemyView.
+次に、ViewModelに対するViewがアタッチされたGameObjectをインスタンス化することで、ゲームの表示を更新します。 In your EnemyManagerView you can add a special binding called CreateEnemyView where you'll instantiate your EnemyView.
 
 ![](http://i.imgur.com/TUp0ShV.png)
 
@@ -35,13 +35,13 @@ We then later represent that change in our game by instantiating a game object w
         return v;
     }
 
-Here your prefab **must**:
+ここでプレハブは以下の条件を満たさなければなりません。
 
-* Have a name that matches the name of your element, for example "Enemy"
-* Be located in a Resources folder. uFrame will try to find a prefab with a name that matches your element
-* Have a View attached with the name "ElementNameView", for example "EnemyView"
+* エレメントに対応する名前をもつ。（この例ではEnemy）
+* Resourcdesフォルダーの中に入っている。uFrameはエレメントに対応する名前のプレハブをResourcesフォルダーから探し出します。
+* {ElementName}Viewの命名規則でつけられたViewがアタッチされている（。この例ではEnemyView）
 
-Or you could specify a specific prefab to use.
+または、プレハブを使うプレハブを指定することも可能です。
 
     /// This binding will add or remove views based on an element/viewmodel collection.
     public override ViewBase CreateEnemyView(EnemyViewModel item) {
@@ -64,10 +64,11 @@ or...
         return v;
     }
 
-Here your prefab **must**:
-* Have an EnemyView attached
+このように指定する場合でも以下の条件は満たさなければなりません。
 
-On your EnemyManagerView you can then specify a parent for your game objects to spawn under.
+* {ElementName}Viewの命名規則でつけられたViewがアタッチされている（。この例ではEnemyView）
+
+EnemyManagerViewでは、生成時の親となるGameObjectを指定することも可能です。
 
 ![](http://i.imgur.com/KWVUZWJ.png)
 
