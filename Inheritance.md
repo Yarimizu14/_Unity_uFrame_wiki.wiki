@@ -1,14 +1,14 @@
 [Watch on YouTube](https://www.youtube.com/watch?v=gDtFChc5SQs)
 
 # Inheritance
-Inheritance is a great way to make your classes maintainable and extensible. uFrame provides a convenient way to express inheritance of Elements right in the diagram. Let’s say we’ve got ElementA with some properties, and we’ve got ElementB. We want this ElementB to be derived from ElementA. For this, I just drag the output connector of ElementA to the input connector of ElementB.
+継承は、クラスのメンテナンス性、拡張性を実現する素晴らしい方法です。uFrameはElementダイアグラムの右の矢印で簡単に継承を表しています。いくつかのプロパティを持つElementAとElementBで試してみましょう。ElementBをElementAから継承するようにするためには、ElementAの出力コネクターをElementBの入力コネクターにドラッグします。
 
-Now if I Save and Compile and look at the code, we’ll see that now ElementBControllerBase is actually derived from ElementAController. ElementBViewModelBase is also derived from ElementAViewModel. So whenever you express inheritance between two elements, ViewModels and Controllers are derived automatically. However, Views are not. So if we drop in a few Views for ElementA and ElementB, we will see that by default ElementBView is derived from ElementBViewBase.
+Save and Compileを実行しコードを見てみると、ElementBControllerBaseがElementAControllerを継承していることがわかります。ElementBViewModelBaseも同じようにElementAViewModelを継承しています。２つのElementの継承をダイアグラム上で表現すると、ViewModelとControllerは自動的に継承されます。しかし、Viewは違います。ViewをElementAとElementBに追加すると、デフォルトではElementBViewはElementBViewBaseを継承していることがわかります。
 
-If we want the View to be derived from ElementAView, then we have to explicitly say by right-clicking the View and selecting the base View. I’ll set it to ElementAView now. 
+ElementAViewを継承したい場合は、ElementBViewを右クリックし継承元のクラスを選択しなければなりません。選択するとElementAViewが継承されます。
 
-In the code, we can see that now ElementBViewViewBase,which is the parent class for ElementBView, is derived from ElementAView.
+コード上でも、ElementBViewの基底クラスのElementBViewViewBaseがElementAViewを継承していることがわかります。
 
-Inheritance is also supported for the ViewComponents. If you have a ViewComponent which is going to be a base, we can connect it to the View, but you can also create other components which will be derived from the base component. For this, you create another component and simply connect those just like you connected Elements. Now ConcreteComponent will be derived from the BaseComponent. 
+また、継承はViewComponentでもサポートされています。基底クラスとなるViewComponentがあればViewにコネクターをつなぎ、基底クラスを継承する別のViewComponentを新しく作成します。このように新しいViewComponentを作成し、Elementと同じように基底クラスと派生クラスをコネクターでつなげます。このようにすることで、ConcreteComponentはBaseComponentを継承します。
 
-If you’re not going to instantiate ElementA, but only use it as the base for ElementB and other Elements, you can right-click it and set it as Abstract. Now you won’t be able to instantiate it. However, you will still be able to use it as a base class.
+もし、ElementAはインスタンス化せずElementBの基底クラスとしてのみ使いたい場合、ElementAを右クリックしAbstractをセットします。これでElementAをインスタンス化することはできなくなりますが、継承は可能になります。
