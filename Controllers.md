@@ -1,32 +1,33 @@
 [Watch on YouTube](https://www.youtube.com/watch?v=4Xs_u5lJiyg)
 
 # Introduction
-Even though Controllers are not part of the original MVVM pattern, it's used in conjunction with the ViewModel to encapsulate logic. On top of this diagram, you can see the original concept of MVVM. In uFrame however the logic is not stored on the ViewModel. Instead, whenever you execute a command it’s delegated to the corresponding Controller. Game logic can be quite heavy, but your ViewModel keeps being very lightweight since all the heavy logic is in the Controller.
+Controllerは元々のMVVMパターンでには存在しませんが、uFrameではViewModelのロジックをカプセル化するための橋渡し役として機能します。図の上部の元のMVVMの概念に対し、uFrameではViewModelに処理を持ちません。代わりに、コマンドを実行することでControllerが対応する処理を代わりに行います。Controllerにゲームロジックの重い処理を任せることで、ViewModelでの処理は非常に軽くなります。
 
 # Controllers
-Any Controller starts with a special method called InitializeElementName(). Whenever you create a ViewModel using Controller.CreateElementName(), in this case CreatebGameRoot(), this method is invoked, and you can define any initialization logic here.
+すべてのControllerは、Initialize{Elementname}()というメソッドで初期化されます。このメソッドはControllerのCreate{ElementName}()を通して実行されます。ここで初期化処理を定義することができます。
 
 In this diagram I have a BuldlingSystem which exposes the globally registered instance of BuildingManager. My bGameRoot is stored inside the BuildingGameSystem, which is connected with the BuildingSystem. That’s why in the Controller, I have access to the globally registered instance of the BuildingManager.
 
-Additionally Controllers can take advantage of decency injection, which is a topic for another tutorial. But the most important ability of any Controller is command handling. This will be discussed in detail later in this tutorial.
+加えて、ControllerはDependency Injectionが可能になるメリットがありますが、これは別のチュートリアルで説明します。しかし、Controllerの最も重要な機能はこのチュートリアルで説明するコマンド処理です。
 
 # Commands
-When designing an Element, you can define commands. Commands are tightly connected with the Controllers. Intuitively commands serve as a trigger for some portion of logic defined in your Controller. If your logic requires an input, you can pass an object of a certain class. Just click left of your command name and pick out your type. In my case, it’s going to be boolean.
+Elementを生成すると、Commandを定義することができます。CommandはControllerと密接に結びつきます。CommandをControllerに定義されている対応する処理を呼び出すトリガーになります。もしその処理が引数を必要とするものであれば、コマンド名を左クリックし引数の型を選択します。この場合、Booleanを選択します。
 
 # Command Handlers
-When you define a command on your Element, a command handler is generated in the Controller base. You can modify it by going to the corresponding Controller and overriding the method with the same name as your command. In my case I have two commands, Command1() and Command2(), so let me go ahead and override those.
+ElementにCommandを定義すると、Command Handler(メソッド)がControllerの基底クラスに生成されます。コマンド名と同じメソッドをoverrideし処理を追加することができます。この例の場合、Command1メソッドとCommand2メソッドをoverrideします。
 
-Both handlers receiver a sender. This is a ViewModel on which you have executed a command. Additionally, the second command receives a boolean argument. You can be very creative inside of those handlers and modify the ViewModel instance and any other environment. This is where you store the core logic of your game.
+両メソッドはsenderを引数にとります。これはコマンドを実行したViewModelです。加えて、Command2はBooleanを第二引数にとります。Command handlerには自由に処理を書くことができ、ViewModelへの処理もここで行います。Command handlerはゲームのコアとなるロジックを記述する部分になります。
 
 # Executing Commands
-Executing commands is very simple, however the process can be slightly different in different parts of the code. Here’s a little table which will help us, and let’s start with the View. Here I’ve got a View called JustAnElementView which works with the ViewModel of JustAnElement. If I open up the code and just paste in some dummy method, my auto-complete will show me that I’ve got methods called ExecuteCommand1(), and it receives no arguments. And I also got ExecuteCommand2(), which receives a boolean. Because JustAnElementView works with the JustAnElement ViewModel, uFrame generated some helpers for us. And you can use those to execute commands on the linked ViewModel instance.
+コマンドの実行は非常に簡単ですが、どこからコマンドを呼び出すかにより方法が少し異なります。呼び出し方は下のテーブルにまとめてあります。Viewからの呼び出しから見てみましょう。JustAnElementというViewModelにバインディングされたJustAnElementというViewがあります。このコードを開き、ダミーのメソッドを貼り付けると、ダミーのメソッド内でExecuteCommand1の自動補完が表示されメソッドが実行できることが分かります。ExecuteCommand1メソッドは引数を持ちませんが、ExecuteCommand2はboolean型の引数を求められます。
+Because JustAnElementView works with the JustAnElement ViewModel, uFrame generated some helpers for us. And you can use those to execute commands on the linked ViewModel instance.
 
-But sometimes you want to execute commands on another instance which is not linked on this View. So let’s say I’ve got a TurretViewModel from nowhere. And I want to execute the Kill() command on this turret. So what I do is this.ExecuteCommand(turret.Kill) command, with a possible argument there, which is null here. A command which takes an argument would be invoked as this.ExecuteCommand(turret.Kill, argument).
+しかし、時にはそのViewとは関係のないインスタンスのコマンドを実行したくなると思います。ここでは適当に定義したTurretViewModelのKillコマンドを実行してみたいと思います。ここで必要なことはthis.ExecuteCommand(turret.Kill)を必要な引数と一緒に実行することです。ここで引数はnullですが、引数が必要な場合はthis.ExecuteCommand(turret.Kill, argument)という形で実行します。
 
-Sometimes you will want to execute commands right from the Controller. So let’s go to JustAnElementController, and here in the Initialize() method, I can do this.ExecuteCommand, and I can provide a command here (let’s say Command2), and I can provide a possible object argument. Let’s say it’s false.
+また時にはControllerからコマンドを実行することもあると思います。JustAnElementControllerのInitializeメソッドで実行してみましょう。this.ExecuteCommandを実行できCmmand2も引数を渡して実行できます。ここではfalseを渡してみましょう。
 
     this.ExecuteCommand(justAnElement.Command2, false);
 
-And once I do so, this handler will be invoked because this JustAnElement instance is linked to this Controller. And this is how you execute any command.
+これを実行すると、JustAnElementはこのControllerに紐付いているため、このコマンドが実行されます。これがコマンドを実行する方法です。
 
-So to sum up, commands just serve to handle the logic, and this is a good place to change some variables on your ViewModel or communicate with the environment.
+まとめると、コマンドはViewModelの変数を変更する処理や外部のオブジェクトと連動するためのロジックを実行するのに役に立つ機能です。
