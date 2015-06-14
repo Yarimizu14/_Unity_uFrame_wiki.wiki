@@ -1,36 +1,39 @@
 [Watch on YouTube](www.youtube.com/watch?feature=player_embedded&v=5jcM4isMZmc)
 
 # Introduction
-Scene Managers act like bootstrapping objects. Every time you load a scene with a Scene Manager uFrame ensures that everything is loaded and ready to work correctly. Additionally they allow you to use scene transitions. You can define what scenes to load and how to setup your Scene Manager. Finally they allow you to execute any logic during the loading. It’s a good place to generate procedural stuff or load a saved state of the scene.
+SceneMangerは自動で実行されるオブジェクトです。SceneManagerが設定されているシーンがロードされるたびに、uFrameはすべてのオブジェクトがロードされ動く状態になっていることを保証します。
+さらに、uFrameはシーン遷移の仕組みを提供し、ロードされるシーンやSceneMangerでどのように初期化が行われるかを設定することができます。さらに、SceneMangerはローディング中にどのようなロジックを実行するかを設定することもできます。SceneManagerはオブジェクト生成の手順や保存されている状態の読み込みを設定するオブジェクトです。
 
 # Defining a Scene Manager
-To define a Scene Manager you should be in the general graph where you define sub systems. Here you can double-click, select "Add Scene Manager", and change its name. However, to make it work you have to tell the Scene Manager what part of your game logic should be loaded with the scene, and that’s why you have to link a sub system to the Scene Manager. The main point here is that the Scene Manager only allows you to have one sub system connected. So for each Scene Manager it’s a good practice to define a single sub system which will incorporate all the other needed sub systems and also expose some scene specific elements.
+SceneManagerを定義するためには、そのシーンで使用するSubSystemが定義されている全体ダイアグラムにScenManagerを配置する必要があります。ダブルクリックで"Add Scene Manager"を実行し、名前を変更します。SceneManagerを動作させるためには、SubsystemをSceneManagerを紐付け、SceneMangerにどのゲームロジックがロードされるかを知らせなければなりません。ここで重要なことは、SceneManagerに対しては１つのSubsystemしか紐付けるられないということです。そのため、他のSceneMangerでも利用する単体で動作する共通のSubsystemと特定のシーンに対応するSubsystemを定義する方法が良いプラクティスです。（？）
 
 ![](http://i.imgur.com/O0s7Sus.png)
 
 # Creating Scenes
-In this example, I have MainMenuSystem connected to MainMenuSceneManager and LevelSystem connected LevelSceneManager. This basically means that I’m going to have one scene which will display MainMenu, and this scene will probably be unique. However, you may want to have several level scenes using the same LevelSceneManager. To make some scene use the specific SceneManager, the scene must be properly configured. Let’s save and compile.
+
+ここでは、MainMenuSceneMangerに紐付けられたMainMenuSystemとLevelSceneManagerに紐付けられたLevelSystemを例に挙げます。基本的にMainMenuには常に同じ内容を表示すると思いますが、LevelSceneは同じLevelSceneManagerを使っていますが設定により内容を変えたくなると思います。To make some scene use the specific SceneManager, the scene must be properly configured.
+"Save and Compile"をしてみましょう。
 
 ![](http://i.imgur.com/cVezusy.png)
 
-We get a bunch of files generated for us, and now if you right-click on the MainMenuSceneManager and select "Create Scene", a new scene will be created for you, with a _GameManager and a _SceneManager automatically added. Scene Managers are in fact MonoBehaviours, but they’re not Views. And the Game Manager in this scene is told to work with this Scene Manager, which is MainMenuSceneManager.
+"Save and Compile"を実行したらスクリプトが自動生成されていると思います。MainMenuSceneManagerを右クリックし、Create Scene"を実行すると新しいシーンが生成され_GameManagerと_SceneManagerが自動で追加されていると思います。ここで生成されているManagerはMonoBehaviourですがViewではありません。ここで、このシーンのGameManagerはMainMenuSceneManagerというSceneManagerで動くように設定されています。
 
-Alternatively you can create a new scene and create two game objects. One of those is going to be _GameManager, and the other one is going to be _SceneManager. On the Game Manager you drop the GameManager script. On the Scene Manager you drop the Scene Manager script you want to be used in this scene. In my case it’s LevelSceneManager.
+また別の方法として、新しいシーンの生成、_GameManagerと_SceneManagerの代わりとなる２つのGameObjectの生成を自分で行うことも可能です。その場合、GameManagerとSceneManagerの各スクリプトをそれぞれGameObjectにドロップしアタッチします。この例ではSceneManagerはLevelSceneManagerになります。
 
-Finally, I tell the Game Manager in this scene to work with this Scene Manager. I can save this scene in my project folder in the scenes.
+最後に、このシーンのGameManagerにLevelSceneManagerで初期化するように設定します。このシーンをプロジェクト内のフォルダに保存します。
 
 ![](http://i.imgur.com/kQWCU2j.png)
 
-Finally I can duplicate those, so I’ve got three levels which use the same Scene Manager.
+このシーンを複製することで同じSceneManagerで動く３つのシーンが出来上がります。
 
 ![](http://i.imgur.com/ScBHuqE.png)
 
 # Defining Transitions
-Now it’s time to define some scene transitions. I'll drill into MainMenuSystem, create an element called MainMenuRoot, and give it a command called ToLevel that takes a string argument.
+ここではいくつかのシーンにトランジションをつけます。MainMenuSystemに入り、MainMenuRootというエレメントを作成しstring型を引数にもつToLevelというコマンドを定義します。
 
 ![](http://i.imgur.com/GY0rdAj.png)
 
-On the other side in the LevelSystem, I'll create a LevelRoot Element with a ToMainMenu command with no argument.
+LevelSystemの方では、ToMainMenuという引数なしのコマンドを追加します。
 
 ![](http://i.imgur.com/nKadJpn.png)
 
@@ -38,64 +41,66 @@ Finally, I'll expand my sub system and register my MainMenuRoot as a globally re
 
 ![](http://i.imgur.com/twAVGav.png)
 
-Now if you expand your Scene Managers, you have an Add Transition button here, and you can select the exposed commands that come from your globally registered elements. ToLevel will go to LevelSceneManager and ToMainMenu will go back to MainMenuSceneManager.
+SceneManagerを展開すると、Transitionの追加ボタンがあり、グローバルに定義されたElementのコマンドであればTransitionに紐付けることができます。ToLevelコマンドではLevelSceneaManagerに移動し、ToMainMenuコマンドのではMainMenuSceneManagerに戻るようにします。
 
 ![](http://i.imgur.com/NF7xx4w.png)
 
-So whenever MainMenuRoot executes ToLevel command, it’s going to transition to some scene which uses LevelSceneManager. But how do we know what scene to go to? Well, we can define it in the code. Let’s Save and Compile.
+MainMenuRootがToLevelコマンドを実行すると、LevelSceneManagerの配置されているシーンに繊維します。しかし、levelSceneManagerが配置されているシーンは複数あるため、シーンの遷移先はコード上に定義します。Save and Compileを実行しましょう。
 
-Now Ctrl-Click on MainMenuSceneManager and your IDE should pop up. Here you see the implementation of MainMenuSceneManager which was automatically generated by uFrame. There are a lot of comments here, but the code does nothing more than the base invocations. Right here, we can override a special method. It’s called GetToLevelScenes. If you remember, my ToLevel command brings a string argument, and that’s why you have a string here.
+MainMenuSceneManagerをCtrl-Clickすると、IDEが立ち上がりuFrameにより自動で生成されたMainMenuSceneManagerの実装が表示されるはずです。いくつかのコマンドが実装されていますが、基底クラスのメソッドを呼び出す以上のことは何もしていません。ここでは、GetToLevelScenesというメソッドをoverrideしてみます。uFrameDesignerでstring型の引数を指定したため、コード上でもstring型の引数を持っていることが確認できると思います。
 
 I have to return some sort of Enumerable which will have all the scenes I should load additively, in case you provide it with one scene, only that scene will be loaded. In my case I’m going to transition to the scene which corresponds to the name which was passed.
 
 ![](http://i.imgur.com/ABxETZ2.png)
 
-Now we need to prepare a few things. I’m going to create a new empty object and call it MainMenuRoot. And I’ll drop in MainMenuRootView ([Creating Views](https://github.com/InvertGames/uFrame/wiki/Views) and Views) and tell it to use the globally registered MainMenuRoot instance.
+ここで、いくつかの追加作業を行う必要があります。MainMenuRootと呼ばれるオブジェクトを作成し、MainMenuRootView([Creating Views](https://github.com/InvertGames/uFrame/wiki/Views) and Views)をドロップします。そしてMainMenuRootをグローバルオブジェクトとして登録します。
 
 ![](http://i.imgur.com/eCf83iB.png)
 
-Now I’ll go to my build settings and place all my scenes in the list. Also, there is a special scene shipped with uFrame called Loading that I'll include here.
+次に、BuildSettingsを表示し作成したシーンを追加します。また、ここでLoadingシーンというuFrameが用意した特殊なシーンも追加します。
 
 ![](http://i.imgur.com/dDczT4e.png)
 
-Now I can hit play and as you can see now my Scene Manager is MainMenuSceneManager. On my MainMenuRoot I have a commands foldout where I can execute commands with a given parameter. I’ll type in the name of a scene which has the LevelSceneManager. Let’s say it’s Level 2.
+ここで再生ボタンを押すと、MainMenuSceneManagerがSceneManagerとして再生されていることが分かります。MainMenuRootではコマンドが折りたたまれており、パラメーターを渡し実行することが可能です。ここでLevelSceneManagerにLevel2という文字列を入力しシーン名として渡してみます。
 
 ![](http://i.imgur.com/GE2ulGB.png)
 
-And as you can see now, the Scene Manager is LevelSceneManager and we’re in the scene called Level 2. So now we can transition from MainMenuScene to any level. But how do we get back? Well, using code for this is overkill because we always know the name of the scene where we want to go to, the MainMenuScene here. So in Level 1 scene I'll create a new object called LevelRoot. I’ll drop in LevelRootView here and tell it to use the registered LevelRoot instance. (Elements and Views)
+見てわかるように、Level2というシーンに遷移し、SceneManagerがLevelSceneManagerになっています。次に、MainMenuSceneから他のLevelSceneへの遷移にトランジションをつけます。
+しかし、MainMenuに戻る方法がありません。LevelSceneから戻るシーンはMainManuになるはずなのでコードで記述するのはやりすぎです。Level1シーンでLevelRootというオブジェクトを作り、LevelRootViewをドロップします。このオブジェクトも"Use Registered levelRoot Instance"を実行しておきます。
 
 ![](http://i.imgur.com/ybek61s.png)
 
-In the Scene Manager I have ToMainMenu transition settings. Here I can specify the scenes, and I’ll just type in MainMenuScene.
+LevelSceneManagerではToMainMenuの遷移を設定します。ここでシーン名を設定できるのでMainMenuSceneを入力します。
 
 ![](http://i.imgur.com/1vGDGFq.png)
 
-And now if I hit play, select my LevelRoot and hit "ToMenu", I’ll be in the MainMenu again and now I can get back to the other Levels.
+Playボタンを押します。LevelRootからToMenuを実行するとMainMenuに戻り、また他のLevelに遷移できます。
 
 ![](http://i.imgur.com/eGNxAps.png)
 
 # Scene Manager Settings
-At this point we know how to transition between the scenes. Let’s see we can transfer some data around the scenes and adjust our scene during the runtime. One way to do it is using the Scene Manager Settings. Let’s open this up.
+これで、シーン間をどのように遷移するかが分かりました。次に、シーン間でデータの受け渡しができることを確認しましょう。これを実装する一つの方法はSceneManagerSettingsを使う方法です。Let’s open this up.
 
 ![](http://i.imgur.com/kcRpqel.png)
 
-It’s a public sealed partial class, which means you can’t inherit from this, but you can add your own properties here. Let’s say when loading your scene you want to generate a big world and you want the size of the world to come from the other scene which you transitioned from. So let’s create two public fields here.
+SceneManagerSettingsはpublic sealed partialで定義されているため、継承することはできませんが、プロパティを設定することができます。 Let’s say when loading your scene you want to generate a big world and you want the size of the world to come from the other scene which you transitioned from. ここでは２つのpublicな変数を定義してみます。
 
 ![](http://i.imgur.com/n4ULoRR.png)
 
-Now if we go back to the scene and take a look at our LevelSceneManager, you can see that under LevelSceneManager Settings, we got a new setting for Width and for Height.
+シーンに戻ってLevelSceneManagerを見てみましょう。LevelSceneManagerの下に追加したプロパティが確認できると思います。これで新しくWidthとHeightを設定することが可能になります。
 
 ![](http://i.imgur.com/hOHvOcD.png)
 
-If you specify some values here, those are going to be default. But I want those to come from MainMenuSceneManager while we transition. So let’s go to MainMenuSceneManager code and override a method which is related to ToLevel transition and is called ToLevelTransitionComplete. I’ll remove the base invocation and as you can see I get the LevelSceneManager here. I can adjust its settings to something else. I can set Height to 100 and I can set Width to something else.
+ここで設定した値はデフォルトの値になります。しかしここでは、MainMenuからLevelSceneに遷移する際にMainMenuSceneManagerからこの値を設定し渡せるようにします。
+Levelに遷移する際に呼ばれるMainMenuSceneManagerのToLevelTransitionCompleteメソッドをoverrideしコードを記述します。まず、基底クラスのToLevelTransitionCompleteの呼び出しを削除し、LevelSceneManagerを参照し設定を修正します。ここではHeightに100, Widthに400を設定してみます。
 
 ![](http://i.imgur.com/1nrWSS4.png)
 
-Now in my MainMenuScene if I transition to Level 1 I can take a look at my Scene Manager and see that Width is set to 400 and Height is set to 100. Amazing!
+MainMenuSceneからLevel1に遷移してみると、SceneManagerのWidthが400, Heightが100になっています。
 
 ![](http://i.imgur.com/IvdG6eh.png)
 
-You should probably know that this method which is invoked every time the transition is complete can serve for a lot of purposes. You’re not bound to set the properties here, but you can modify the existing Scene Manager in any way you want.
+このメソッドはシーン遷移のたびに呼ばれるため色々な目的で使うことができます。必ず値をセットする必要はありませんが、既存のSceneManagerを好きなように修正することができます。
 
 
 # Adjusting Loading Procedure
