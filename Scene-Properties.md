@@ -10,18 +10,19 @@ For example, you have two elements, one containing a property of the other type 
 
 ![](http://i.imgur.com/HtbAkFI.png)
 
-For example, you have your enemies that you want to always face your target, and you need to somehow transfer the position of the target to your enemies. This is certainly a property that belongs to a View, so you first need to define a scene property on your square. To do this, you need to first create a regular property on your square called AvatarPosition of type Vector, and then link it to the view by dragging the output connector to the View. Save and compile.
+例えば、Triangleを常にSquareの方向に向かせたいとすれば、SquareのpositionをどうにかしてTriangleに送る必要があります。これは明らかにViewに属する情報です。そのため、初めにSquareにScene Propertyを定義する必要があります。Scene Propertyを定義するには、まずSquareのViewModelにAvatarPositionというVector型の通常プロパティを定義します。そして、そのプロパティの出力をドラッグしてViewにつなげます。
 
 
-Open your controller file for the secondary element. If you refer to your elementName.AvatarPosition property, you should now see that it is available.
+Save and Compileを実行し、SquareのControllerを開きます。squareのプロパティにAvatarPositionが追加され、Scene Propertyの値が利用可能であることが分かります。
 
 ![](http://i.imgur.com/4nBynfY.png)
 
-Now open your secondary element View. You should have also have access to a very special method generated called "CalculateAvatarPosition()" (CalculateScenePropertyName()). If you override this, you can explicitly tell uFrame how to get the value for this property. In this instance, you could cache Transform _transform = transform in your start method, then in your Calculate method, return _transform.position. Under the hood, this will be invoked every Update() method so that uFrame can keep track of this and update the property on the ViewModel accordingly.
+次に、SquareのViewを開きます。CalculateAvatarPositionという特別なメソッドが作られている事がわかると思います。（Calculate{SceneProperty}Nameという規則で生成される）
+これをoverrideし、uFrameにどのようにこの値を計算するのかを伝えます。この例ではStartメソッドでキャッシュした_transformを使って、_transform.positionを返します。内部では、このメソッドはUpdate毎に呼び出され、uFrameがこのプロパティの追跡しViewModelのプロパティの値を更新するようになっています。
 
 ![](http://i.imgur.com/LedtH9D.png)
 
-Now look at your main element View. It should already have generated a TargetChanged handler for you when you created the binding. Inside of this, leave the base invocation and bind the property using 
+TriangleエレメントのViewを見ると、バインディングを追加したとき既にTargetChangedハンドラーが定義されていることが分かります。このメソッドの中で、基底クラスの呼び出しを削除し、プロパティとのバインディングを追加しましょう。
 
     this.BindProperty(MainElementName.Target.AvatarPositionProperty, p =>
         transform.up = (p - transform.position).normalized;
@@ -29,11 +30,13 @@ Now look at your main element View. It should already have generated a TargetCha
 
 ![](http://i.imgur.com/JJW2DPJ.png)
 
-***NOTE*** the p above is you specifying a handler, which is also of type Vector3 and equal to your AvatarPosition value at the time of binding invocation. The DisposeWhenChanged method will unbind the property whenever the target has changed. The transform.up = (p - transform.position).normalized; bit will just face your main element sprite to face the specified p point
+***NOTE*** このハンドラーにあるpはAvatarPositionと同じVector3型です。DisposeWhenChangedメソッドはTargetの値が変わった時にバインディグを外すためのメソッドです。transform.up = (p - transform.position).normalizedはTriangleはスプライトをpの位置に向かせるため処理です。
 
-This is a good example of how you can kind of access the view properties without actually getting a reference to the view; you didn't have to explicitly find the target view. Instead, you can just have a reference to the target ViewModel.  However, you could also use scene properties to describe some logic in the controller, or you could create some computed properties based on your scene properties.
+これはViewの参照を持たずにViewのプロパティにアクセスするための良い例です。ここにはTargetのViewを見つけるという処理は書かれていません。代わりにTargetのViewModelを参照しています。さらに、Controllerの処理にScene Propertyを使用したり、Scene PropertyからComputed Propertyを作るといった使い方も可能です。
 
-Your CalculateAvatarPosition method is going to be invoked every update cycle to the the AvatarPosition variable up to date, bringing possible performance issues to mind. This can be tweaked to be as efficient and flexible as you want. On your secondary element View, you have another method availabel called GetAvatarPositionObservable() (Get~Observable). If you override this, you can explicitly specify what kind of observable you want to be used in order to update your AvatarPosition.
+## Tweaking Scene Property
+
+AvatarPositionの値を最新に保つようにCalculateAvatarPositionメソッドはUpdate毎に呼ばれるため、パフォーマンスが懸念されるかもしれません。この処理は、好きなように効率的で柔軟な方法に変更することができます。SquareエレメントのViewに、GetAvatarPositionObservableというメソッドがあります。（Get{SceneProperty}Observableという規則で生成される）このメソッドをoverrideすると、AvatarPositionを更新するためのObservable型の値を定義することができます。
 
 ![](http://i.imgur.com/60UMpKl.png)
 
@@ -43,11 +46,13 @@ Your CalculateAvatarPosition method is going to be invoked every update cycle to
     }
 
 
-Whatever you return here will NOT necessarily use CalculateAvatarPosition; in fact, if you're familiar with reactive extensions and observables, you can get as creative as you want here and create your own observables. If you're not familiar with UniRX, then uFrame provides you with some helper properties which are in fact observables, one of which is PositionAsObservable. It's an observable object which belongs to that particular View, and you can subscribe to this using a handler with a Vector3 argument (PositionAsObservable.Subscribe...). If you return this, uFrame will automatically subscribe to this and instead of using CalculateAvatarPosition every frame, it's going to use that observable to update your AvatarPosition. The good thing about this property/observable is that it only invokes its handlers when the position of the View has actually changed, so it's really efficient when it comes to updating your scene properties. 
+ここで何かしらの値を返せば、CalculateAvatarPositionは必ずしも使われません。ReactiveExtensionsとObservable型に詳しければ、ここで自由にObservable型の値を返すことができます。もしUniRxに詳しくなければ、uFrameはPositionAsObservableといったObservable型のHelperプロパティを提供しています。PositionAsObservableは、Viewに存在するObservable型のオブジェクトで、Vector3を引数にもつハンドラーによって購読（Subscribe）することができます。このObservable型の値を返すことで、uFrameはフレーム毎にCalculateAvatarPositionを呼び出す代わりにPositionAsObservableを購読（Subscribe）し、AvatarPositionの値を更新します。
+
+このようにObservable型を使う良い点は、Viewのpositionの値が変化したときのみハンドラーが処理されるところです。これはScene Propertyを更新する上で本当に効率的です。
 
 ![](http://i.imgur.com/6N1vYSk.png)
 
-It's also really flexible; with an observable you can easily create other observables using some handy chaining methods. For example, if you only want your position updating when it's changing, but only once per second, you can easily do this by using the sample extension method, with TimeSpace interval taken from seconds. This way your property will only be updated once per second, and only if it's actually changed.
+また、この方法は非常に柔軟です。Observable型であれば、便利なチェインメソッドを使うことで簡単に別のObservableを作ることができます。例えば、positionの変化を１秒に１度だけ検知し更新するようにしたい時に、拡張メソッドのSampleを使うことで簡単に実装できます。この方法ではプロパティは値の変化時に１秒に１度だけ更新されます。
 
 ![](http://i.imgur.com/rNXDowY.png)
 
@@ -57,7 +62,7 @@ It's also really flexible; with an observable you can easily create other observ
     }
 
 
-This new observable is not going to use the CalculateAvatarPosition. To force it to do so,  you can just select whatever comes in and return CalculateAvatarPosition. In this case, you're not going to use whatever comes from your position obersvable. Instead, you'll want to return your CalculateAvatarPosition, but this will only be invoked once your actual position has changed. So basically, you can divide it into when to do it and actually what to do, so here you can provide any kinds of calculations given that you actually use this method.
+Observable型を返すことでCalculateAvatarPositionメソッドは使われなくなります。このメソッドを使うようにするには、このObservableで受け取る値に対しSelectでCalculateAvatarPositionを通して値を返すようにします。In this case, you're not going to use whatever comes from your position obersvable. Instead, you'll want to return your CalculateAvatarPosition, but this will only be invoked once your actual position has changed. So basically, you can divide it into when to do it and actually what to do, so here you can provide any kinds of calculations given that you actually use this method.
 
 ![](http://i.imgur.com/1KcOnOW.png)
 
