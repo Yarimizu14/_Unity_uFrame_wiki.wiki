@@ -1,46 +1,46 @@
 [Watch on YouTube](https://www.youtube.com/watch?v=P4BX0SI9wBk)
 
 # Introduction
-View belongs to the original MVVM pattern and serves a s visual representation of your data. Every View is bound to some ViewModel and react to different data changes which happen with the ViewModel. View and ViewModel communicate with each other using bindings and commands.
+ViewはMVVMパターンに属するオブジェクトでデータ表示を担当します。全てのViewには対応するViewModelが必要となります。ViewModelのデータの変更に応じて処理を行います。ViewとViewModelはデータバインディングとコマンドにより処理を伝達し合います。
 
 
 
 # Defining a View
-To define a View for a particular Element, you should be in the Element diagram. Here you double click and select “Add View”. You can change the name of the newly created View. And you can have more Views defined for a single Element.
+Viewを定義するには、対応させたいElementのダイアグラム上でダブルクリックし"Add View"を選択します。新しい Viewが作成され、名前を変更できます。また１つのElementに対して複数のViewを定義することが可能です。
 
 
 
-Views are MonoBehaviours, so once you Save and Compile, you can go to the Hierarchy -> Add New Empty GameObject, and drop in the View scripts.
+ViewはMonoBehaviourであるため、"Save and Compile"を実行した後、Hierarchyに空のGameObjectを作成しスクリプトをアタッチする必要があります。
 
 
 
 # Using Bindings
-In this example, I’m going to use PlayerAvatarView with a sprite renderer defined on the same game object. So a View is a visual representation of the data. Once the data changes, you must react and update. That is why we need some sort of a standard way to report any data modifications. uFrame uses bindings to achieve this.
+この例では、SpriteRendererを持つPlayerAvatarViewを使います。Viewは、データの表示を担当するオブジェクトであるため、データが変わると表示も対応して更新しなければなりません。そのため、Viewがデータの更新を受け取る標準的な方法が必要になります。uFrameではデータバインディングを使って、データの変更を通知し表示を更新するようにしています。
 
 
 
-If you have a View defined and you expand it, you’ll see a Bindings ‘+’ button. If you click this, you’ll get a list of all the available bindings. You can bind to any property, collection, or command of your ViewModel in all the different ways. For example, Standard Property Binding only generates a simple handler to handle the change of a certain property. Let’s add this one, and Save and Compile.
+ダイアグラム上でViewを作成し展開すると、Bindingsに'+'ボタンがあります。これをクリックすると、バインディング可能なデータの一覧が表示されます。ここで、ViewModelのプロパティ、コレクション、コマンドをどれでもバインディング可能ですが、それぞれ方法が異なります。例えば、普通のプロパティをバインディングすると、プロパティに対応する単純なハンドラーが生成されます。ここでは、Conditionプロパティをバインディングして、Save and Compileしてみましょう。
 
 
 
-Now we’ll look at the generated code, you will see that the class which corresponds to the PlayerAvatarView got a handler generated. So this method is invoked every time the player condition changes, which is exactly this property.
+生成されたコードを見てみましょう。PlayerAvatarViewクラスにCondtionChangedメソッド（ハンドラー）が追加されていることが分かります。このメソッドはViewModelのConditionプロパティが変更されるたびに実行されます。
 
 
 
-So let me drop some code to cache my sprite renderer, and make sure you use the overridden awake method to cache any components you’re going to use in the bindings. So now we can easily start creating some visual logic here. Let me add a switch label for the value and generate the labels. Now when my player is alive, I’m going to set the color to green. Also I’m going to set color to red.
+このハンドラーで使うSpriteRendererをキャッシュするコードを追加してみましょう。Awakeメソッドをoverrideしてハンドラーで使うコンポーネントをキャッシュしていきます。これでこのメソッドに表示の更新メソッドを簡単に追加すしていくことができます。このConditionの値によって表示を切り替えるラベルを追加します。ConditionがAliveの時にはラベルの色を緑に設定し、Deadの時は赤に切り替えるようにします。
 
 
 
-Now back to the scene and Play. You see my triangle is green because we’re in the alive condition. I can change those right from the inspector, and you see that the handler works.
+シーンに戻ってPlayボタンを押してみましょう。ConditionがAliveになっているため、緑が表示されていることが分かります。インスペクタからConditionを変えると色が変わるため、ハンドラーが動いていることが分かります。
 
 
 
 # Using Commands
-At this point we know how to report changes from the ViewModel to the View, but how do we go back? How can we report something from the View to the ViewModel. For this, we can use commands. Let me drop in some code which will draw a button called “Die”. If you remember in my diagram, I have a command called “Die”. That’s why on my View I got a special method generated which is called “ExecuteDie()”. It does nothing more than execute this command on the ViewModel which this View is bound to.
+ViewModelからViewに変更を伝える方法はわかりました。しかし、ViewからViewModelにはどのように変更を伝えるのでしょう。この実装を行うためにはマンドを使います。Dieボタンを追加するコードを追加します。ダイアグラム上でDieというコマンドを追加しているため、ViewにはExecuteDieというメソッドが生成されています。Viewでは、ViewがバインディングされているViewModelのコマンドを実行する以上のことはしません。
 
 
 
-Now in the PlayerController, I can override the Die() method and set my player’s condition to “Dead”. Now back to the scene and Play. I have this button here, as soon as I click it, my state is changed.
+ここでPlayerControllerのDieメソッドをoverrideし、ConditionをDieにします。シーンに戻って実行してみましょう。ボタンをクリックすると、Conditionが変わっていることが分かります。
 
 
 
